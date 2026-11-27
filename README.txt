@@ -4,6 +4,11 @@ The whole game is inside index.html (locked with your passcode). The other files
 install it as a home-screen app that works with no internet.
 
 On a computer: double-click index.html. It plays offline straight away.
+To install it as a desktop app: open the web address (below) in Chrome or Edge, enter the
+passcode, then click the install icon in the address bar (or menu > Install app). Safari on a
+Mac: File > Add to Dock. The same game adapts itself: keyboard + mouse on a computer, touch on
+a phone. Press H on a keyboard for all keys; MORE > DISPLAY changes size, graphics and frame rate.
+Each device / install keeps its own settings and its own offline maps.
 
 On iPhone / Android (one-time setup, needs internet):
  1. Put this folder on any web host that serves files over https
