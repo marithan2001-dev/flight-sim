@@ -15,3 +15,9 @@ After that it plays in airplane mode. When you upload a newer index.html and sw.
 the app updates itself the next time it is opened with internet.
 
 Voice commands (MIC) need internet; the RADIO menu works offline.
+
+Satellite maps: in the home-screen app, open the start screen (or MORE > MAPS) and tap
+"Offline satellite maps". Download an area with internet on; it is then saved on the phone
+and the ground uses it in airplane mode. Delete areas there to free space.
+Imagery: Digital Earth Australia GeoMAD (Geoscience Australia, CC BY 4.0) or
+Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0).
