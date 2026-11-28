@@ -1,5 +1,5 @@
 /* Flight Sim offline service worker: keeps the game on the device, refreshes it in the background when online */
-const CACHE='flightsim-offline-v1-4572d3';
+const CACHE='flightsim-offline-v1-e73569';
 const CORE=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('flightsim-offline-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
