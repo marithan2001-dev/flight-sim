@@ -16,8 +16,14 @@ On iPhone / Android (one-time setup, needs internet):
  2. Open the web address in Safari (Chrome on Android) and enter the passcode.
  3. Share > Add to Home Screen.
  4. Open it once from the home screen while you still have internet.
-After that it plays in airplane mode. When you upload a newer index.html and sw.js,
-the app updates itself the next time it is opened with internet.
+After that it plays in airplane mode.
+
+UPDATING (each new zip):
+ 1. Upload all 7 files to the same repo, replacing the old ones.
+ 2. Wait 2-3 minutes for GitHub to publish (Actions tab: green tick).
+ 3. Open the app with internet. The lock screen shows "Version Bx" - check it matches.
+    If it still shows the old number, tap "Get the latest version".
+The start screen inside the game shows the same "Build Bx" label.
 
 Voice commands (MIC) need internet; the RADIO menu works offline.
 
