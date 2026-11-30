@@ -1,7 +1,7 @@
-/* Flight Sim offline service worker (B16). The small start page is fetched fresh whenever there is internet
+/* Flight Sim offline service worker (B17). The small start page is fetched fresh whenever there is internet
    (so a new upload shows up straight away); with no internet the saved copy opens. The game data (game-data.js) is
    downloaded and kept by the page itself. Icons and manifest: saved copy first. */
-const CACHE='flightsim-offline-v2-B16-71c552';
+const CACHE='flightsim-offline-v2-B17-55bc90';
 const CORE=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('flightsim-offline-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
