@@ -30,14 +30,14 @@ small{display:block;margin-top:14px;opacity:.5;font-size:12px}
 <div id="msg" role="status"></div>
 <div id="dl"></div><div id="bar"><i></i></div>
 <small>Plays with no internet once it has opened here one time.</small>
-<div id="ver" style="margin-top:14px;font-size:13px;font-weight:700;color:#ffcf8a">Version B18</div>
+<div id="ver" style="margin-top:14px;font-size:13px;font-weight:700;color:#ffcf8a">Version B20</div>
 <button id="upd" type="button" style="margin-top:8px;font-size:13px;padding:8px 14px;background:#1d3b5c;color:#dfeaf6;border:1px solid #33506f">Get the latest version</button>
 </div></div>
 <script>
 {
 /* The game itself is in game-data.js (locked with the passcode). This page downloads it once per update with a progress bar,
    keeps it on the device, and opens it straight away after that, with or without internet. */
-const TAG='B18-3e4787',SIZE=17743576,SALT='yTWmVlO27fHGrtZs8LidJw==',ITER=600000,KEY='flightsim.key.v2',DCACHE='flightsim-data',URL0='game-data.js';
+const TAG='B20-641fd5',SIZE=17777852,SALT='yTWmVlO27fHGrtZs8LidJw==',ITER=600000,KEY='flightsim.key.v2',DCACHE='flightsim-data',URL0='game-data.js';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e;});
 const HTTP=location.protocol.startsWith('http');
 if('serviceWorker' in navigator&&HTTP)navigator.serviceWorker.register('sw.js').catch(()=>{});
