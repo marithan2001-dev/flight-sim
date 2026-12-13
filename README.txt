@@ -31,11 +31,18 @@ The start screen inside the game shows the same "Build Bx" label.
 
 Voice commands (MIC) need internet; the RADIO menu works offline.
 
-Satellite maps: in the home-screen app, open the start screen (or the pause menu > Satellite maps) and tap
-"Offline satellite maps". Download an area with internet on; it is then saved on the phone
-and the ground uses it in airplane mode. Delete areas there to free space.
-Imagery: Digital Earth Australia GeoMAD (Geoscience Australia, CC BY 4.0) or
-Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0).
+City packs: in the home-screen app, open the start screen (or the pause menu > City packs, or the
+CITY button) and tap "City packs". Download a city with internet on. A pack saves the satellite
+ground, real 3D buildings and trees, and (Sydney) sharp photos round the airport on the phone,
+so they work in airplane mode. Delete packs there to free space. Packs can't be saved inside Claude.
+Map data and pictures used by City packs:
+ - 3D buildings and trees: map data (c) OpenStreetMap contributors, available under the
+   Open Database License (https://www.openstreetmap.org/copyright). Downloaded from the
+   public Overpass API servers. Buildings with no height in the map get a typical height.
+ - Satellite ground: Digital Earth Australia GeoMAD (Geoscience Australia, CC BY 4.0) or
+   Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0).
+ - Sydney airport photos: (c) Spatial Services, NSW Department of Customer Service
+   (Creative Commons Attribution).
 
 3D model credits (also in the game: pause menu > Credits). Each is licensed under
 Creative Commons Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/):
