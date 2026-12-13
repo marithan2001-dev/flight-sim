@@ -8,7 +8,7 @@ On a computer: keep all the files together in one folder and double-click index.
 To install it as a desktop app: open the web address (below) in Chrome or Edge, enter the
 passcode, then click the install icon in the address bar (or menu > Install app). Safari on a
 Mac: File > Add to Dock. The same game adapts itself: keyboard + mouse on a computer, touch on
-a phone. Press H on a keyboard for all keys; MORE > DISPLAY changes size, graphics and frame rate.
+a phone. Press H on a keyboard for all keys; the pause menu > Display changes size, graphics and frame rate.
 Each device / install keeps its own settings and its own offline maps.
 
 On iPhone / Android (one-time setup, needs internet):
@@ -20,7 +20,8 @@ On iPhone / Android (one-time setup, needs internet):
 After that it plays in airplane mode.
 
 UPDATING (each new zip):
- 1. Upload all 8 files to the same repo, replacing the old ones.
+ 1. Upload all 12 files to the same repo, replacing the old ones (the 4 .glb files
+    are the artist-made planes: they can stay the same between updates).
  2. Wait 2-3 minutes for GitHub to publish (Actions tab: green tick).
  3. Open the app with internet. The start page shows "Version Bx" - check it matches.
     It downloads the new game once (progress bar), keeps it, and opens. After that it
@@ -30,8 +31,18 @@ The start screen inside the game shows the same "Build Bx" label.
 
 Voice commands (MIC) need internet; the RADIO menu works offline.
 
-Satellite maps: in the home-screen app, open the start screen (or MORE > MAPS) and tap
+Satellite maps: in the home-screen app, open the start screen (or the pause menu > Satellite maps) and tap
 "Offline satellite maps". Download an area with internet on; it is then saved on the phone
 and the ground uses it in airplane mode. Delete areas there to free space.
 Imagery: Digital Earth Australia GeoMAD (Geoscience Australia, CC BY 4.0) or
 Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0).
+
+3D model credits (also in the game: pause menu > Credits). Each is licensed under
+Creative Commons Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/):
+ - "AIRBUS A320 (Indonesian Presidential Livery)" by drcrazzie (https://skfb.ly/oOTFZ)
+ - "Airbus A380(full interior hd)" by Raakesh.Madan (https://skfb.ly/orxOq)
+ - "Concorde 3D Model" by thomas333 (https://skfb.ly/oMGGI)
+ - "Pc12" by manilov.ap (https://skfb.ly/YXDX)
+ Changes: original airline paint, titles, logos, flags and registrations removed; repainted in
+ this game's invented airlines; the A380's cabin and flight deck left out; compressed for phones.
+All airline names and paint schemes in the game are invented.
