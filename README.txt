@@ -52,4 +52,9 @@ Creative Commons Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/):
  - "Pc12" by manilov.ap (https://skfb.ly/YXDX)
  Changes: original airline paint, titles, logos, flags and registrations removed; repainted in
  this game's invented airlines; the A380's cabin and flight deck left out; compressed for phones.
+People (crew and your pilot), also Creative Commons Attribution 4.0:
+ - "Captain" by PropShop(TM) (https://skfb.ly/puu7V)
+ - "Navy Flight Attendant in Uniform" by restore50 (https://skfb.ly/pJTJL)
+ Changes: simplified for phones, given a skeleton so they walk, sit and wave, and recoloured in
+ the game (skin tones and uniforms in each invented airline's colours).
 All airline names and paint schemes in the game are invented.
