@@ -36,9 +36,9 @@ CITY button) and tap "City packs". Download a city with internet on. A pack save
 ground, real 3D buildings and trees, and (Sydney) sharp photos round the airport on the phone,
 so they work in airplane mode. Delete packs there to free space. Packs can't be saved inside Claude.
 Map data and pictures used by City packs:
- - 3D buildings and trees: map data (c) OpenStreetMap contributors, available under the
-   Open Database License (https://www.openstreetmap.org/copyright). Downloaded from the
-   public Overpass API servers. Buildings with no height in the map get a typical height.
+ - 3D buildings and parks: (c) OpenMapTiles (c) OpenStreetMap contributors, available under
+   the Open Database License (https://www.openstreetmap.org/copyright). Map tiles by
+   OpenFreeMap (https://openfreemap.org). Buildings with no height in the map get a typical height.
  - Satellite ground: Digital Earth Australia GeoMAD (Geoscience Australia, CC BY 4.0) or
    Sentinel-2 cloudless 2016 by EOX IT Services GmbH (CC BY 4.0).
  - Sydney airport photos: (c) Spatial Services, NSW Department of Customer Service
