@@ -1,7 +1,7 @@
-/* Flight Sim offline service worker (B27). The small start page is fetched fresh whenever there is internet
+/* Flight Sim offline service worker (B28). The small start page is fetched fresh whenever there is internet
    (so a new upload shows up straight away); with no internet the saved copy opens. The game data (game-data.js) is
    downloaded and kept by the page itself. Icons and manifest: saved copy first. */
-const CACHE='flightsim-offline-v2-B27-5c5f63';
+const CACHE='flightsim-offline-v2-B28-0b6d7f';
 const CORE=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 /* the artist-made planes live in their own cache that survives game updates (a new model gets a new cache name) */
 const MCACHE='flightsim-models-b22',MODELS=["a320.glb", "a380.glb", "concorde.glb", "pc12.glb", "pilot.glb", "attendant.glb", "attendant_lo.glb"];
