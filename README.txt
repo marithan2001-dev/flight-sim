@@ -34,7 +34,7 @@ Voice commands (MIC) need internet; the RADIO menu works offline.
 City packs: in the home-screen app, open the start screen (or the pause menu > City packs, or the
 CITY button) and tap "City packs". Download a city with internet on. A pack saves the satellite
 ground, real 3D buildings and trees, and (Sydney) sharp photos round the airport on the phone,
-so they work in airplane mode. Delete packs there to free space. Packs can't be saved inside Claude.
+so they work in airplane mode. Delete packs there to free space. Packs can't be saved in the private preview link.
 Map data and pictures used by City packs:
  - 3D buildings and parks: (c) OpenMapTiles (c) OpenStreetMap contributors, available under
    the Open Database License (https://www.openstreetmap.org/copyright). Map tiles by
