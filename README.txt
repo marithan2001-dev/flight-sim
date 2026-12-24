@@ -20,7 +20,7 @@ On iPhone / Android (one-time setup, needs internet):
 After that it plays in airplane mode.
 
 UPDATING (each new zip):
- 1. Upload all 12 files to the same repo, replacing the old ones (the 4 .glb files
+ 1. Upload all the files in the folder to the same repo, replacing the old ones (the .glb files
     are the artist-made planes: they can stay the same between updates).
  2. Wait 2-3 minutes for GitHub to publish (Actions tab: green tick).
  3. Open the app with internet. The start page shows "Version Bx" - check it matches.
