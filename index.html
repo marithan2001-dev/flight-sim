@@ -30,18 +30,19 @@ small{display:block;margin-top:14px;opacity:.5;font-size:12px}
 <div id="msg" role="status"></div>
 <div id="dl"></div><div id="bar"><i></i></div>
 <small>Plays with no internet once it has opened here one time.</small>
-<div id="ver" style="margin-top:14px;font-size:13px;font-weight:700;color:#ffcf8a">Version B45</div>
+<div id="ver" style="margin-top:14px;font-size:13px;font-weight:700;color:#ffcf8a">Version B46</div>
 <button id="upd" type="button" style="margin-top:8px;font-size:13px;padding:8px 14px;background:#1d3b5c;color:#dfeaf6;border:1px solid #33506f">Get the latest version</button>
 </div></div>
 <script>
 {
 /* The game itself is in game-data.js (locked with the passcode). This page downloads it once per update with a progress bar,
    keeps it on the device, and opens it straight away after that, with or without internet. */
-const TAG='B45-271860',SIZE=20432788,SALT='G1zbSo7ufvh+tTSvdp0FrA==',ITER=600000,KEY='flightsim.key.v2',DCACHE='flightsim-data',URL0='game-data.js';
+const TAG='B46-3ce1a2',SIZE=20465408,SALT='yTWmVlO27fHGrtZs8LidJw==',ITER=600000,KEY='flightsim.key.v2',DCACHE='flightsim-data',URL0='game-data.js';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e;});
 const HTTP=location.protocol.startsWith('http');
 if('serviceWorker' in navigator&&HTTP)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const $=id=>document.getElementById(id);
+const vault=(mode,fn)=>new Promise(ok=>{try{const o=indexedDB.open('flightsim.vault',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=()=>ok(null);o.onsuccess=()=>{try{const t=o.result.transaction('k',mode),r=fn(t.objectStore('k'));t.oncomplete=()=>{o.result.close();ok(r.result);};t.onerror=t.onabort=()=>ok(null);}catch(e){ok(null);}};}catch(e){ok(null);}});
 const b64s=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;};
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const MB=n=>(n/1048576).toFixed(1);
@@ -83,12 +84,13 @@ async function derive(pw){const base=await crypto.subtle.importKey('raw',new Tex
 async function open(key){const d=await getData();$('msg').textContent='Opening…';
   let plain;try{plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.iv},key,d.ct);}catch(e){const x=new Error('key');x.key=true;throw x;}
   d.ct=null;const html=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();plain=null;
-  try{localStorage.setItem(KEY,btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('raw',key)))));}catch(e){}
+  try{const k=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('raw',key))));await vault('readwrite',o=>o.put(k,KEY));localStorage.setItem(KEY,k);}catch(e){}try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
   document.open();document.write(html);document.close();}
 async function tryStored(){let raw=null;try{raw=localStorage.getItem(KEY);}catch(e){}
+  if(!raw)raw=await vault('readonly',o=>o.get(KEY));
   if(!raw)return false;$('sub').textContent='Loading…';$('f').style.display='none';
   try{const key=await crypto.subtle.importKey('raw',b64s(raw),{name:'AES-GCM'},true,['decrypt']);await open(key);return true;}
-  catch(e){if(e&&e.key){try{localStorage.removeItem(KEY);}catch(x){}}$('sub').textContent='Enter your passcode to start.';$('f').style.display='';$('msg').textContent='';return false;}}
+  catch(e){if(e&&e.key){try{localStorage.removeItem(KEY);}catch(x){}vault('readwrite',o=>o.delete(KEY));}$('sub').textContent='Enter your passcode to start.';$('f').style.display='';$('msg').textContent='';return false;}}
 $('upd').addEventListener('click',async()=>{$('msg').textContent='Downloading the latest version…';try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}
   if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}}catch(err){}
   location.replace(location.pathname+'?fresh='+Date.now());});
