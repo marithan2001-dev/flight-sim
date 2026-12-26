@@ -30,14 +30,14 @@ small{display:block;margin-top:14px;opacity:.5;font-size:12px}
 <div id="msg" role="status"></div>
 <div id="dl"></div><div id="bar"><i></i></div>
 <small>Plays with no internet once it has opened here one time.</small>
-<div id="ver" style="margin-top:14px;font-size:13px;font-weight:700;color:#ffcf8a">Version B47</div>
+<div id="ver" style="margin-top:14px;font-size:13px;font-weight:700;color:#ffcf8a">Version B48</div>
 <button id="upd" type="button" style="margin-top:8px;font-size:13px;padding:8px 14px;background:#1d3b5c;color:#dfeaf6;border:1px solid #33506f">Get the latest version</button>
 </div></div>
 <script>
 {
 /* The game itself is in game-data.js (locked with the passcode). This page downloads it once per update with a progress bar,
    keeps it on the device, and opens it straight away after that, with or without internet. */
-const TAG='B46-caa6db',SIZE=24138572,SALT='yTWmVlO27fHGrtZs8LidJw==',ITER=600000,KEY='flightsim.key.v2',DCACHE='flightsim-data',URL0='game-data.js';
+const TAG='B48-8f0f14',SIZE=24145933,SALT='yTWmVlO27fHGrtZs8LidJw==',ITER=600000,KEY='flightsim.key.v2',DCACHE='flightsim-data',URL0='game-data.js',URL1='game-data-2.js';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e;});
 const HTTP=location.protocol.startsWith('http');
 if('serviceWorker' in navigator&&HTTP)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -54,28 +54,31 @@ function unb64(src,i0,i1){const str=typeof src==='string',at=str?(i=>src.charCod
   for(;i+4<=e;i+=4){const v=(T[at(i)]<<18)|(T[at(i+1)]<<12)|(T[at(i+2)]<<6)|T[at(i+3)];out[o++]=v>>16;out[o++]=(v>>8)&255;out[o++]=v&255;}
   const r=e-i;if(r>=2){const v=(T[at(i)]<<18)|(T[at(i+1)]<<12)|(r>2?T[at(i+2)]<<6:0);out[o++]=v>>16;if(r>2)out[o++]=(v>>8)&255;}return out;}
 /* game-data.js:  self.FSIM_DATA={"tag":"..","iv":"..","d":"<base64>"};  */
+function join(a,b){const x=parse(a),y=parse(b);if(x.tag!==y.tag)throw new Error('files from two different builds');const ct=new Uint8Array(x.ct.length+y.ct.length);ct.set(x.ct,0);ct.set(y.ct,x.ct.length);return{tag:x.tag,iv:x.iv,ct};}
 function parse(src){const str=typeof src==='string',len=src.length,head=str?src.slice(0,400):new TextDecoder().decode(src.subarray(0,400));
   const tag=(head.match(/"tag":"([^"]+)"/)||[])[1],iv=(head.match(/"iv":"([^"]+)"/)||[])[1],k=head.indexOf('"d":"');if(!tag||!iv||k<0)throw new Error('bad data');
   let e=len-1;const at=str?(i=>src.charCodeAt(i)):(i=>src[i]);while(e>k&&at(e)!==34)e--;if(e<=k+5)throw new Error('short data');
   return{tag,iv:b64s(iv),ct:unb64(src,k+5,e)};}
-async function cached(any){if(!HTTP||!window.caches)return null;try{const c=await caches.open(DCACHE);let r=await c.match(URL0+'?v='+TAG);
-    if(!r&&any){const ks=await c.keys();if(ks.length)r=await c.match(ks[ks.length-1]);}return r?new Uint8Array(await r.arrayBuffer()):null;}catch(e){return null;}}
-function viaScript(){return new Promise((ok,bad)=>{if(window.FSIM_DATA)return ok(window.FSIM_DATA);const s=document.createElement('script');s.src=URL0;s.onload=()=>window.FSIM_DATA?ok(window.FSIM_DATA):bad(new Error('no data'));s.onerror=()=>bad(new Error('missing '+URL0));document.head.appendChild(s);});}
-async function download(){const res=await fetch(URL0+'?v='+TAG,{cache:'no-cache'});if(!res.ok)throw new Error('HTTP '+res.status);
-  let buf;if(res.body&&res.body.getReader){const rd=res.body.getReader(),parts=[];let got=0;
-    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;prog(got/SIZE,'Downloading the game… '+Math.min(99,Math.floor(got/SIZE*100))+'% ('+MB(got)+' of '+MB(SIZE)+' MB)');}
-    buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length;}}
-  else buf=new Uint8Array(await res.arrayBuffer());
-  const d=parse(buf);/* checks it is complete */
-  if(window.caches){try{const c=await caches.open(DCACHE);await c.put(URL0+'?v='+(d.tag===TAG?TAG:d.tag),new Response(buf,{headers:{'Content-Type':'text/javascript'}}));
+async function cached(any){if(!HTTP||!window.caches)return null;try{const c=await caches.open(DCACHE);let v=TAG;let r=await c.match(URL0+'?v='+v),r2=await c.match(URL1+'?v='+v);
+    if((!r||!r2)&&any){for(const k of await c.keys()){const m=k.url.match(/game-data-2\.js\?v=(.+)$/);if(m){r=await c.match(URL0+'?v='+m[1]);r2=await c.match(k);}}}
+    return r&&r2?[new Uint8Array(await r.arrayBuffer()),new Uint8Array(await r2.arrayBuffer())]:null;}catch(e){return null;}}
+function viaScript(){const one=(u,n)=>new Promise((ok,bad)=>{if(window[n])return ok(window[n]);const s=document.createElement('script');s.src=u;s.onload=()=>window[n]?ok(window[n]):bad(new Error('no data'));s.onerror=()=>bad(new Error('missing '+u));document.head.appendChild(s);});
+  return Promise.all([one(URL0,'FSIM_DATA'),one(URL1,'FSIM_DATA2')]);}
+async function download(){let got=0;const get=async u=>{const res=await fetch(u+'?v='+TAG,{cache:'no-cache'});if(!res.ok)throw new Error('HTTP '+res.status);
+    if(res.body&&res.body.getReader){const rd=res.body.getReader(),parts=[];let n=0;
+      for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;got+=value.length;prog(got/SIZE,'Downloading the game… '+Math.min(99,Math.floor(got/SIZE*100))+'% ('+MB(got)+' of '+MB(SIZE)+' MB)');}
+      const buf=new Uint8Array(n);let o=0;for(const p of parts){buf.set(p,o);o+=p.length;}return buf;}
+    return new Uint8Array(await res.arrayBuffer());};
+  const a=await get(URL0),b=await get(URL1);const d=join(a,b);/* checks both are complete and from one build */
+  if(window.caches){try{const c=await caches.open(DCACHE);for(const [u,buf] of[[URL0,a],[URL1,b]])await c.put(u+'?v='+d.tag,new Response(buf,{headers:{'Content-Type':'text/javascript'}}));
       if(d.tag===TAG){for(const k of await c.keys())if(k.url.indexOf('v='+TAG)<0)await c.delete(k);}}catch(e){}}
   return d;}
 let dataP=null;
 function getData(){if(dataP)return dataP;dataP=(async()=>{
-    if(!HTTP){prog(null,'Loading…');const o=await viaScript();return{tag:o.tag,iv:b64s(o.iv),ct:unb64(o.d,0,o.d.length)};}
-    const c=await cached(false);if(c){try{const d=parse(c);prog(null,'');return d;}catch(e){}}
+    if(!HTTP){prog(null,'Loading…');const [o,q]=await viaScript();const x=unb64(o.d,0,o.d.length),y=unb64(q.d,0,q.d.length),ct=new Uint8Array(x.length+y.length);ct.set(x,0);ct.set(y,x.length);return{tag:o.tag,iv:b64s(o.iv),ct};}
+    const c=await cached(false);if(c){try{const d=join(c[0],c[1]);prog(null,'');return d;}catch(e){}}
     try{prog(0,'Downloading the game… 0%');const d=await download();prog(null,'Game saved on this device ✓');return d;}
-    catch(err){const old=await cached(true);if(old){prog(null,'No internet: playing the version saved on this device.');return parse(old);}
+    catch(err){const old=await cached(true);if(old){prog(null,'No internet: playing the version saved on this device.');return join(old[0],old[1]);}
       throw err;}})();
   dataP.catch(()=>{dataP=null;prog(null,navigator.onLine===false?'No internet, and the game is not saved here yet. Connect to Wi‑Fi once, then tap Play.':'Download failed. Check the internet and tap Play to try again.');});
   return dataP;}
