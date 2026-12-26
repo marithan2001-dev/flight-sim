@@ -30,14 +30,14 @@ small{display:block;margin-top:14px;opacity:.5;font-size:12px}
 <div id="msg" role="status"></div>
 <div id="dl"></div><div id="bar"><i></i></div>
 <small>Plays with no internet once it has opened here one time.</small>
-<div id="ver" style="margin-top:14px;font-size:13px;font-weight:700;color:#ffcf8a">Version B49</div>
+<div id="ver" style="margin-top:14px;font-size:13px;font-weight:700;color:#ffcf8a">Version B50</div>
 <button id="upd" type="button" style="margin-top:8px;font-size:13px;padding:8px 14px;background:#1d3b5c;color:#dfeaf6;border:1px solid #33506f">Get the latest version</button>
 </div></div>
 <script>
 {
 /* The game itself is in game-data.js (locked with the passcode). This page downloads it once per update with a progress bar,
    keeps it on the device, and opens it straight away after that, with or without internet. */
-const TAG='B49-142bce',SIZE=24146293,SALT='yTWmVlO27fHGrtZs8LidJw==',ITER=600000,KEY='flightsim.key.v2',DCACHE='flightsim-data',URL0='game-data.js',URL1='game-data-2.js';
+const TAG='B50-a3dc22',SIZE=24166985,SALT='yTWmVlO27fHGrtZs8LidJw==',ITER=600000,KEY='flightsim.key.v2',DCACHE='flightsim-data',URL0='game-data.js',URL1='game-data-2.js';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e;});
 const HTTP=location.protocol.startsWith('http');
 if('serviceWorker' in navigator&&HTTP)navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -73,18 +73,22 @@ async function download(){let got=0;const get=async u=>{const res=await fetch(u+
   if(window.caches){try{const c=await caches.open(DCACHE);for(const [u,buf] of[[URL0,a],[URL1,b]])await c.put(u+'?v='+d.tag,new Response(buf,{headers:{'Content-Type':'text/javascript'}}));
       if(d.tag===TAG){for(const k of await c.keys())if(k.url.indexOf('v='+TAG)<0)await c.delete(k);}}catch(e){}}
   return d;}
-let dataP=null;
+let dataP=null;const MIXED='The files here are from two different builds. Upload every file in the zip again, wait two minutes, then reload.';
 function getData(){if(dataP)return dataP;dataP=(async()=>{
     if(!HTTP){prog(null,'Loading…');const [o,q]=await viaScript();const x=unb64(o.d,0,o.d.length),y=unb64(q.d,0,q.d.length),ct=new Uint8Array(x.length+y.length);ct.set(x,0);ct.set(y,x.length);return{tag:o.tag,iv:b64s(o.iv),ct};}
     const c=await cached(false);if(c){try{const d=join(c[0],c[1]);prog(null,'');return d;}catch(e){}}
     try{prog(0,'Downloading the game… 0%');const d=await download();prog(null,'Game saved on this device ✓');return d;}
     catch(err){const old=await cached(true);if(old){prog(null,'No internet: playing the version saved on this device.');return join(old[0],old[1]);}
       throw err;}})();
-  dataP.catch(()=>{dataP=null;prog(null,navigator.onLine===false?'No internet, and the game is not saved here yet. Connect to Wi‑Fi once, then tap Play.':'Download failed. Check the internet and tap Play to try again.');});
+  dataP.catch(e=>{dataP=null;prog(null,e&&/two different builds/.test(e.message)?MIXED:navigator.onLine===false?'No internet, and the game is not saved here yet. Connect to Wi‑Fi once, then tap Play.':'Download failed. Check the internet and tap Play to try again.');});
   return dataP;}
 async function derive(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(pw)),'PBKDF2',false,['deriveKey']);
   return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64s(SALT),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);}
-async function open(key){const d=await getData();$('msg').textContent='Opening…';
+async function open(key){const d=await getData();
+  if(d.tag!==TAG){dataP=null;let tried=null;try{tried=sessionStorage.getItem('fsim.re');sessionStorage.setItem('fsim.re','1');}catch(e){}
+    if(!tried&&HTTP&&navigator.onLine!==false){try{if(window.caches){for(const k of await caches.keys())await caches.delete(k);}if(navigator.serviceWorker){for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();}}catch(e){}location.replace(location.pathname+'?fresh='+Date.now());await new Promise(()=>{});}
+    const x=new Error('build');x.build=true;throw x;}
+  try{sessionStorage.removeItem('fsim.re');}catch(e){}$('msg').textContent='Opening…';
   let plain;try{plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.iv},key,d.ct);}catch(e){const x=new Error('key');x.key=true;throw x;}
   d.ct=null;const html=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();plain=null;
   try{const k=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('raw',key))));await vault('readwrite',o=>o.put(k,KEY));localStorage.setItem(KEY,k);}catch(e){}try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
@@ -93,7 +97,7 @@ async function tryStored(){let raw=null;try{raw=localStorage.getItem(KEY);}catch
   if(!raw)raw=await vault('readonly',o=>o.get(KEY));
   if(!raw)return false;$('sub').textContent='Loading…';$('f').style.display='none';
   try{const key=await crypto.subtle.importKey('raw',b64s(raw),{name:'AES-GCM'},true,['decrypt']);await open(key);return true;}
-  catch(e){if(e&&e.key){try{localStorage.removeItem(KEY);}catch(x){}vault('readwrite',o=>o.delete(KEY));}$('sub').textContent='Enter your passcode to start.';$('f').style.display='';$('msg').textContent='';return false;}}
+  catch(e){if(e&&e.build){$('sub').textContent=MIXED;$('f').style.display='';return true;}if(e&&e.key){try{localStorage.removeItem(KEY);}catch(x){}vault('readwrite',o=>o.delete(KEY));}$('sub').textContent='Enter your passcode to start.';$('f').style.display='';$('msg').textContent='';return false;}}
 $('upd').addEventListener('click',async()=>{$('msg').textContent='Downloading the latest version…';try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}
   if(navigator.serviceWorker){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}}catch(err){}
   location.replace(location.pathname+'?fresh='+Date.now());});
@@ -102,7 +106,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;con
   if(!window.crypto||!crypto.subtle||!window.DecompressionStream){$('msg').textContent='This browser is too old for the offline copy. Update iOS / your browser.';return;}
   busy=true;$('go').disabled=true;$('msg').textContent='Unlocking…';
   try{const key=await derive(pw);$('msg').textContent=dataP&&$('bar').style.display==='block'?'Waiting for the download to finish…':'Unlocking…';await open(key);}
-  catch(err){$('msg').textContent=err&&err.key?'That passcode didn’t work. Check it and try again.':'';$('go').disabled=false;busy=false;}});
+  catch(err){$('msg').textContent=err&&err.build?MIXED:err&&err.key?'That passcode didn’t work. Check it and try again.':'';$('go').disabled=false;busy=false;}});
 getData();
 tryStored().then(ok=>{if(!ok)setTimeout(()=>{try{$('pw').focus();}catch(e){}},300);});
 }
