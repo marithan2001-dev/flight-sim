@@ -37,7 +37,7 @@ small{display:block;margin-top:14px;opacity:.5;font-size:12px}
 {
 /* The game itself is in game-data.js (locked with the passcode). This page downloads it once per update with a progress bar,
    keeps it on the device, and opens it straight away after that, with or without internet. */
-const TAG='B61-62cfe9',SIZE=24352297,SALT='yTWmVlO27fHGrtZs8LidJw==',ITER=600000,KEY='flightsim.key.v2',DCACHE='flightsim-data',URL0='game-data.js',URL1='game-data-2.js';
+const TAG='B62-949fdc',SIZE=24997317,SALT='yTWmVlO27fHGrtZs8LidJw==',ITER=600000,KEY='flightsim.key.v2',DCACHE='flightsim-data',URL0='game-data.js',URL1='game-data-2.js';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e;});
 const HTTP=location.protocol.startsWith('http');
 if('serviceWorker' in navigator&&HTTP)navigator.serviceWorker.register('sw.js').catch(()=>{});
